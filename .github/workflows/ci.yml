@@ -26,6 +26,7 @@ jobs:
       - name: Run automated tests
         run: python -m pytest -v
 
+ 
   build:
     needs: test
     runs-on: ubuntu-latest
@@ -34,8 +35,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Validate Python application
-        run: python -m compileall -q app.py
+      - name: Build Docker image
+        run: docker build -t finserve-banking:v1 .
 
-      - name: Build stage completed
-        run: echo "Application validation completed!"
+      - name: Run Docker container
+        run: docker run --rm finserve-banking:v1
+
+      - name: Show Docker images
+        run: docker images
