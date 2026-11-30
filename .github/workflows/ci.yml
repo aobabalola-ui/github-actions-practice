@@ -42,8 +42,15 @@ jobs:
       - name: Build Docker image
         run: docker build -t finserve-banking:v1 .
 
+      
       - name: Run Docker container
-        run: docker run --rm finserve-banking:v1
+        run: |
+          docker run -d --name finserve-test -p 5000:5000 finserve-banking:v1
+          sleep 5
+          curl --fail http://localhost:5000/health
+          docker stop finserve-test
+          docker rm finserve-test
+
 
       - name: Show Docker images
         run: docker images
