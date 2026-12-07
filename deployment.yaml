@@ -1,1 +1,28 @@
 
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: finserve-banking
+  namespace: finserve
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: finserve-banking
+
+  template:
+    metadata:
+      labels:
+        app: finserve-banking
+
+    spec:
+      containers:
+        - name: github-actions-practice
+          image: ghcr.io/aobabalola-ui/github-actions-practice:sha-d224a1a
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+
